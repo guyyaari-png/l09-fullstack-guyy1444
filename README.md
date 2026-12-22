@@ -2,27 +2,33 @@
 
 **קוד קבוצה:** `guyy1444` · **הגשה:** בנפרד · **קורס:** סוכני AI ו-Vibe Coding, שיעור 9 (ד״ר יורם סגל)
 
-> **עבודה והגשה:** עבדתי על התרגיל עם פז, וכל אחד מאיתנו מגיש בנפרד, במאגר משלו. כל ה-commits במאגר הזה הם שלי. את תפקיד הטלפון של השותף מילא הטלפון שלי, ברשת סלולרית.
+> **עבודה בזוג, הגשה נפרדת:** גיא בנה את האתר שלו, את המטבח ואת המנהרה. פז (`paznisim`) בנה והעלה כרטיס משלו וחיבר אותו לאותו מטבח. כל אחד מגיש בנפרד. את המנהרה בדק גיא מהטלפון שלו, ברשת סלולרית. ה-commit שרשום על שם `YOUR_GITHUB_USER` הוא של פז: שם המשתמש לא הוחלף בהגדרת git.
 
 ## כתובות
 | מה | כתובת |
 |---|---|
 | האתר (חדר האוכל) | https://agent-card-guy.guyyaari11.workers.dev |
-| ה-Worker (המטבח) | https://chef-kitchen.guyyaari11.workers.dev/?dish=1 |
+| האתר של פז | https://agent-card-paz.pages.dev |
+| ה-Worker (המטבח המשותף) | https://chef-kitchen.guyyaari11.workers.dev/?dish=1 |
 
 ## מה יש כאן
 | קובץ | תפקיד |
 |---|---|
 | `site/index.html` | כרטיס הסוכן והתפריט. כל כפתור שואל את המטבח |
+| `site-paz/index.html` | הכרטיס של פז, מחובר לאותו מטבח |
 | `worker/worker.js` | השף: 3 מנות, תשובת JSON וכותרת CORS |
 | `local/hello.html` | הדף היחיד שנחשף במנהרה |
 | `diagram.md` | המסלול של שאלה אחת |
-| `screens/` | חמישה צילומים |
+| `screens/` | שישה צילומים |
 
 ## צילומים מהטלפון (ברשת סלולרית)
 | האתר | פתק ההזמנה מהמטבח | הכפתור עובד |
 |---|---|---|
 | ![האתר](screens/1-site-phone.png) | ![המטבח](screens/2-kitchen-note-phone.png) | ![הכפתור עובד](screens/3-button-works-phone.png) |
+
+**האתר של פז, מהטלפון:** כתובת אחרת, אותו מטבח.
+
+<img src="screens/mobile-check.jpeg" width="300" alt="האתר של פז עם תשובות המטבח">
 
 ## Tunnel
 - **כתובת:** `https://fort-lesson-linux-animal.z1.trycloudflare.com/hello.html`
