@@ -22,7 +22,7 @@
 ## צילומים מהטלפון (ברשת סלולרית)
 | האתר | פתק ההזמנה מהמטבח | הכפתור עובד |
 |---|---|---|
-| ![האתר](screens/1-site-phone.png) | ![המטבח](screens/2-kitchen-note-phone.png) | ⏳ |
+| ![האתר](screens/1-site-phone.png) | ![המטבח](screens/2-kitchen-note-phone.png) | ![הכפתור עובד](screens/3-button-works-phone.png) |
 
 ## Tunnel
 - **כתובת:** `https://fort-lesson-linux-animal.z1.trycloudflare.com/hello.html`
