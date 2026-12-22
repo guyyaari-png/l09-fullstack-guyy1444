@@ -1,0 +1,7 @@
+cloudflared
+cloudflared.exe
+.env
+*.log
+.wrangler/
+node_modules/
+.DS_Store

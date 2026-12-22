@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הסוכן שלי</title>
+<style>
+  :root { --ink: #22302e; --muted: #5c6a66; --paper: #fbf8f1; --card: #fff; --line: #ddd5c4;
+          --green: #1f6f5c; --yes: #a5331f; --no: #1f6f5c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6;
+         font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { margin: 0; font-size: clamp(36px, 9vw, 56px); line-height: 1.1; }
+  h2 { margin: 44px 0 12px; font-size: 24px; }
+  p { margin: 0 0 12px; }
+  .who { color: var(--muted); margin-top: 10px; font-size: 18px; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  code { direction: ltr; unicode-bidi: isolate; font-size: 15px; color: var(--green); font-weight: 600; }
+  .dish { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .dish strong { flex: 1 1 150px; font-size: 18px; }
+  button { font: inherit; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 8px;
+           background: var(--green); color: #fff; cursor: pointer; }
+  button:hover { background: #185848; }
+  button:disabled { opacity: .6; cursor: wait; }
+  button:focus-visible { outline: 3px solid #f2b950; outline-offset: 2px; }
+  .answer { flex: 1 0 100%; min-height: 26px; margin: 0; }
+  .answer.yes { color: var(--yes); font-weight: 600; }
+  .answer.no { color: var(--no); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>הסוכן שלי</h1>
+  <p class="who">guy · פסיכולוגיה</p>
+
+  <h2>מה הסוכן יעשה</h2>
+  <p>הסוכן יעזור בקריאת מחקרים בפסיכולוגיה: ימצא מאמרים על שאלה נתונה, ישלוף מכל אחד את גודל המדגם, השיטה והממצא העיקרי, ויסמן מתי ממצא לא היה מובהק. הוא לא מאבחן ולא מייעץ למטופלים.</p>
+
+  <h2>שלושת הכלים שלו</h2>
+  <ul>
+    <li><code>search_papers</code><br>חיפוש מאמרים לפי נושא, שנה ושיטת מחקר.</li>
+    <li><code>extract_findings</code><br>שליפת מדגם, מדדים ומובהקות לטבלה אחת.</li>
+    <li><code>check_citation</code><br>בדיקה שהציטוט באמת מופיע במקור.</li>
+  </ul>
+
+  <h2>התפריט</h2>
+  <p>רק השף יודע מה יש בכל מנה. לחיצה שולחת אליו את השאלה.</p>
+  <ul id="menu">
+    <li class="dish" data-dish="1"><strong>עוגת גזר</strong><button type="button">יש בזה אגוזים?</button><p class="answer" aria-live="polite"></p></li>
+    <li class="dish" data-dish="2"><strong>סלט ירקות</strong><button type="button">יש בזה אגוזים?</button><p class="answer" aria-live="polite"></p></li>
+    <li class="dish" data-dish="3"><strong>פסטה ברוטב פסטו</strong><button type="button">יש בזה אגוזים?</button><p class="answer" aria-live="polite"></p></li>
+  </ul>
+</main>
+<script>
+  // כתובת המטבח. בפיתוח מקומי פונים ל-wrangler dev.
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const WORKER_URL = isLocal ? "http://127.0.0.1:8787/" : "https://chef-kitchen.SUBDOMAIN.workers.dev/";
+
+  document.getElementById("menu").addEventListener("click", async (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const row = button.closest(".dish");
+    const answer = row.querySelector(".answer");
+    button.disabled = true;
+    answer.className = "answer";
+    answer.textContent = "שואלים את השף…";
+    try {
+      const response = await fetch(`${WORKER_URL}?dish=${row.dataset.dish}`);
+      const note = await response.json();
+      if (!response.ok) throw new Error(note.error);
+      answer.textContent = note.answer;
+      answer.classList.add(note.nuts ? "yes" : "no");
+    } catch (error) {
+      console.error(error);
+      answer.textContent = "המטבח לא ענה. כדאי לנסות שוב.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
