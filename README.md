@@ -17,14 +17,21 @@
 | `worker/worker.js` | השף: 3 מנות, תשובת JSON וכותרת CORS |
 | `local/hello.html` | הדף היחיד שנחשף במנהרה |
 | `diagram.md` | המסלול של שאלה אחת |
-| `screens/` | ⏳ חמישה צילומים |
+| `screens/` | חמישה צילומים |
+
+## צילומים מהטלפון (ברשת סלולרית)
+| האתר | פתק ההזמנה מהמטבח | הכפתור עובד |
+|---|---|---|
+| ![האתר](screens/1-site-phone.png) | ![המטבח](screens/2-kitchen-note-phone.png) | ⏳ |
 
 ## Tunnel
 - **כתובת:** `https://fort-lesson-linux-animal.z1.trycloudflare.com/hello.html`
 - **נפתחה:** 22-12-2026 בשעה 17:06. בטלפון, ברשת סלולרית, הדף נפתח ב-17:08.
 - **נסגרה:** 17:09. אחרי הסגירה אותה כתובת מחזירה 530, `error code: 1033`.
 
-![הדף מהמחשב שלי בטלפון](screens/4-tunnel-phone.png)
+| לפני הסגירה | אחרי הסגירה |
+|---|---|
+| ![הדף מהמחשב שלי](screens/4-tunnel-phone.png) | ![Error 1033](screens/5-tunnel-closed-phone.png) |
 
 ## שגיאה שקרתה ואיך טופלה
 אחרי שהאתר עלה, לחיצה על "יש בזה אגוזים?" לא החזירה תשובה. ב-Console הופיע:
