@@ -7,8 +7,8 @@
 ## כתובות
 | מה | כתובת |
 |---|---|
-| האתר (חדר האוכל) | ⏳ |
-| ה-Worker (המטבח) | ⏳ |
+| האתר (חדר האוכל) | https://agent-card-guy.guyyaari11.workers.dev |
+| ה-Worker (המטבח) | https://chef-kitchen.guyyaari11.workers.dev/?dish=1 (⏳ עדיין Hello World) |
 
 ## מה יש כאן
 | קובץ | תפקיד |
