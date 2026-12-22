@@ -8,7 +8,7 @@
 | מה | כתובת |
 |---|---|
 | האתר (חדר האוכל) | https://agent-card-guy.guyyaari11.workers.dev |
-| ה-Worker (המטבח) | https://chef-kitchen.guyyaari11.workers.dev/?dish=1 (⏳ עדיין Hello World) |
+| ה-Worker (המטבח) | https://chef-kitchen.guyyaari11.workers.dev/?dish=1 |
 
 ## מה יש כאן
 | קובץ | תפקיד |
@@ -23,13 +23,16 @@
 ⏳ הכתובת והשעה.
 
 ## שגיאה שקרתה ואיך טופלה
-ב-22-12-2026 המנהרה קיבלה כתובת, אבל הדף לא נפתח. בלוג של cloudflared הופיע:
+אחרי שהאתר עלה, לחיצה על "יש בזה אגוזים?" לא החזירה תשובה. ב-Console הופיע:
 
 ```text
-ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity"
+Access to fetch at 'https://chef-kitchen.guyyaari11.workers.dev/?dish=1' from origin 'https://agent-card-guy.guyyaari11.workers.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 ```
 
-ניסיון אחד עם `--protocol http2` נכשל גם הוא (`dial tcp 198.41.192.107:7844: i/o timeout`). המסקנה: הרשת חוסמת יציאה בפורט 7844, גם ב-UDP וגם ב-TCP. ⏳ הפתרון מהמצגת: נקודה חמה מהטלפון.
+**הסיבה:** ה-Worker עוד הריץ את קוד ברירת המחדל (Hello World), בלי הכותרת. **התיקון:** הדבקת `worker/worker.js`, שמחזיר `Access-Control-Allow-Origin: *`, ב-Edit code ולחיצה על Deploy. בניסיון הראשון ה-Deploy נכשל, כי הודבקה בטעות פקודת טרמינל במקום הקוד. אחרי התיקון שלושת הכפתורים עובדים.
+
+### בעיה שנייה: המנהרה
+ב-22-12-2026 cloudflared קיבל כתובת, אבל הדף לא נפתח: `failed to dial to edge with quic: timeout`. גם ניסיון אחד עם `--protocol http2` נכשל. הרשת חוסמת יציאה בפורט 7844. ⏳ הפתרון מהמצגת: נקודה חמה מהטלפון.
 
 ## מה לא הייתי חושף לעולם ולמה
 ⏳
