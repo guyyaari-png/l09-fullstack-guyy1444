@@ -2,6 +2,7 @@
 
 | כלי | מה עשה |
 |---|---|
-| Claude Code (Opus 5.6) | כתב את `site/index.html`, `worker/worker.js`, `local/hello.html`, `diagram.md` ואת הטיוטה של ה-README; הוריד את cloudflared ובדק SHA-256 מול עמוד ה-Releases; הריץ ובדק מקומית |
+| Claude Code (Opus 5.6) | כתב את `site/index.html`, `worker/worker.js`, `local/hello.html`, `diagram.md` ואת ה-README; הוריד את cloudflared ובדק SHA-256 מול עמוד ה-Releases; הריץ ובדק מקומית; העלה את האתר דרך לוח הבקרה של Cloudflare; הפעיל וסגר את המנהרה; הציע את הניסוח של המשפט "מה לא הייתי חושף", ואני אישרתי |
+| אני | נכנסתי ל-Cloudflare, הדבקתי את קוד ה-Worker ולחצתי Deploy, הפעלתי נקודה חמה, בדקתי בטלפון וצילמתי את חמשת הצילומים |
 
 בדיקות מקומיות שהסוכן הריץ: שלוש המנות, מנה לא קיימת, בקשה בלי מנה, ולחיצה על שלושת הכפתורים בדפדפן ברוחב של טלפון.
